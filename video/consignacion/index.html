@@ -45,13 +45,16 @@
   #grain { left: -200px; top: -200px; width: 1480px; height: 2320px; background: url(../grain.png); opacity: .06; mix-blend-mode: overlay; pointer-events: none; }
   #fade { inset: 0; background: #000; pointer-events: none; }
 
-  /* Cierre: motion del logo */
-  #end { inset: 0; background: #000; display: none; }
-  #endDark { inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 47%, #6a2c00 0%, #2a1000 55%, #000 100%); }
-  #endBg { inset: 0; background: radial-gradient(ellipse 75% 50% at 50% 40%, #FFA347 0%, #FF7F00 48%, #D96500 100%); }
-  #endVig { inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(60,20,0,.45) 100%); }
-  #endLogo { left: 137px; top: 733px; width: 806px; height: 457px; }
-  #endLogo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  /* Cierre: el logo viaja de arriba a la izquierda al centro sobre negro */
+  .ghost { position: absolute; opacity: 0; }
+  #eStreaks { inset: 0; }
+  .eStreak { position: absolute; left: -400px; width: 900px; height: 10px; border-radius: 5px; filter: blur(7px);
+             background: linear-gradient(90deg, rgba(255,240,225,0), rgba(255,240,225,.9) 70%, rgba(255,255,255,0)); }
+  #eGlow { left: 0; width: 1080px; height: 900px; background: radial-gradient(ellipse 50% 30% at 50% 50%, rgba(255,127,0,.32), rgba(255,127,0,0) 70%); }
+  #eFlare { left: -200px; width: 1480px; height: 10px; margin-top: -5px; border-radius: 5px; filter: blur(2px); mix-blend-mode: screen;
+            background: radial-gradient(ellipse at center, #fff 0%, rgba(255,235,215,.75) 20%, rgba(255,200,150,.25) 48%, rgba(255,200,150,0) 72%); }
+  #eLine { left: 360px; width: 360px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,127,0,0), var(--orange) 30%, var(--orange) 70%, rgba(255,127,0,0)); }
+  #eShine { filter: brightness(2.3) saturate(.5); opacity: 0; }
 </style>
 </head>
 <body>
@@ -61,7 +64,6 @@
   <div id="botShade" class="abs"></div>
   <div id="vig" class="abs"></div>
 
-  <img id="logo" class="abs" src="../../assets/brand/logo-rodados-blanco.png">
   <div id="head" class="abs">
     <div id="h1">HACÉ REALIDAD</div>
     <div id="h2">TU 0KM</div>
@@ -81,18 +83,13 @@
   <div id="flareGlow" class="abs"></div>
   <div id="flare" class="abs"></div>
   <div id="fade" class="abs"></div>
-  <div id="end" class="abs">
-    <div id="endDark" class="abs"></div>
-    <div id="endBg" class="abs"></div>
-    <div id="endVig" class="abs"></div>
-    <div id="endLogo" class="abs">
-      <img id="eShadow" src="endcard/relieve-sombra.png">
-      <img id="eLight" src="endcard/relieve-luz.png">
-      <img id="eShine" src="endcard/relieve-brillo.png">
-      <img id="eChrome" src="endcard/cromo.png">
-      <img id="eSpec" src="endcard/cromo-brillo.png">
-    </div>
-  </div>
+  <div id="eGlow" class="abs"></div>
+  <div id="eStreaks" class="abs"><div class="eStreak"></div><div class="eStreak"></div><div class="eStreak"></div></div>
+  <img class="ghost" src="../../assets/brand/logo-rodados-blanco.png"><img class="ghost" src="../../assets/brand/logo-rodados-blanco.png"><img class="ghost" src="../../assets/brand/logo-rodados-blanco.png"><img class="ghost" src="../../assets/brand/logo-rodados-blanco.png">
+  <img id="logo" class="abs" src="../../assets/brand/logo-rodados-blanco.png">
+  <img id="eShine" class="abs" src="../../assets/brand/logo-rodados-blanco.png">
+  <div id="eLine" class="abs"></div>
+  <div id="eFlare" class="abs"></div>
   <div id="grain" class="abs"></div>
 </div>
 <script>
@@ -120,30 +117,66 @@ function set(el, o, tf, extra = {}) {
 // Banda diagonal de brillo que recorre el logo (x en % del ancho)
 const band = x => `polygon(${x}% 0, ${x + 16}% 0, ${x + 4}% 100%, ${x - 12}% 100%)`;
 
+const ioCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const LOGO_RATIO = 361 / 709;
+const FROM = { x: 82, y: 92, w: 260 }, TO = { x: 200, y: 752, w: 680 };
+const ghosts = [...document.querySelectorAll('.ghost')];
+const streaks = [...document.querySelectorAll('.eStreak')];
+const placeLogo = (el, m, extraScale = 1) => {
+  const w = lerp(FROM.w, TO.w, m) * extraScale;
+  const cx = lerp(FROM.x + FROM.w / 2, TO.x + TO.w / 2, m), cy = lerp(FROM.y + FROM.w * LOGO_RATIO / 2, TO.y + TO.w * LOGO_RATIO / 2, m);
+  el.style.width = w + 'px';
+  el.style.left = cx - w / 2 + 'px';
+  el.style.top = cy - w * LOGO_RATIO / 2 + 'px';
+};
+const MOVE = [9.85, 1.05];   // inicio y duración del viaje del logo
+
+// Devuelve true si el cierre controla el logo en este cuadro
 function renderEnd(t) {
-  const e = t - 10;
-  $('end').style.display = e >= 0 ? 'block' : 'none';
-  if (e < 0) return;
-  // 1) Sobre negro aparece el logo oscuro con borde metálico y un reflejo que lo cruza
-  const c = oCubic(p(e, 0, 0.45)) * (1 - p(e, 0.95, 0.35));
-  $('eChrome').style.opacity = c;
-  const sw = p(e, 0.1, 0.8);
-  $('eSpec').style.opacity = c * Math.sin(Math.PI * sw);
-  $('eSpec').style.clipPath = band(lerp(-30, 120, oCubic(sw)));
-  // 2) El fondo se enciende: primero naranja oscuro, después naranja marca
-  $('endDark').style.opacity = oCubic(p(e, 0.6, 0.4));
-  const o = oCubic(p(e, 0.9, 0.6));
-  $('endBg').style.opacity = o;
-  $('endBg').style.filter = `brightness(${lerp(0.55, 1, oCubic(p(e, 0.9, 1.1)))})`;
-  $('endVig').style.opacity = o;
-  $('eShadow').style.opacity = o;
-  $('eLight').style.opacity = o;
-  // 3) Brillo que recorre el relieve
-  const s2 = p(e, 1.75, 0.9);
-  $('eShine').style.opacity = Math.sin(Math.PI * s2);
-  $('eShine').style.clipPath = band(lerp(-30, 120, oCubic(s2)));
-  // Acercamiento lento de todo el logo
-  $('endLogo').style.transform = `scale(${lerp(1.07, 1, oCubic(p(e, 0, 1.2))) + 0.025 * p(e, 1.2, 1.8)})`;
+  const raw = p(t, ...MOVE);
+  const active = t >= MOVE[0];
+  const logo = $('logo');
+  // Empuje lento final + "golpe" al aterrizar
+  const land = p(t, MOVE[0] + MOVE[1] - 0.05, 0.45);
+  const punch = 1 + 0.045 * Math.sin(Math.PI * land) * (1 - land);
+  const push = 1 + 0.035 * oCubic(p(t, 11.0, 2.0));
+  if (active) {
+    placeLogo(logo, ioCubic(raw), punch * push);
+    logo.style.opacity = 1;
+    logo.style.transform = 'none';
+    logo.style.filter = `blur(${2.2 * Math.sin(Math.PI * raw)}px) drop-shadow(0 0 ${30 * Math.sin(Math.PI * land)}px rgba(255,127,0,.6))`;
+  } else {
+    logo.style.width = FROM.w + 'px'; logo.style.left = FROM.x + 'px'; logo.style.top = FROM.y + 'px';
+  }
+  // Estela de movimiento: copias que llegan un poco más tarde
+  const speed = Math.sin(Math.PI * raw);
+  ghosts.forEach((g, i) => {
+    const k = i + 1;
+    placeLogo(g, ioCubic(p(t - k * 0.045, ...MOVE)), push);
+    g.style.opacity = active && raw < 1 ? speed * 0.42 / k : 0;
+    g.style.filter = `blur(${3 + 3 * k}px)`;
+  });
+  // Barridos de luz horizontales que acompañan el viaje
+  streaks.forEach((s, i) => {
+    const x = p(t, 10.05 + i * 0.12, 0.55);
+    s.style.opacity = Math.sin(Math.PI * x) * [0.55, 0.35, 0.45][i];
+    s.style.top = [880, 960, 1030][i] + 'px';
+    s.style.transform = `translateX(${lerp(-500, 1500, oCubic(x))}px) scaleX(${[1, 0.7, 0.85][i]})`;
+  });
+  // Al aterrizar: destello anamórfico + resplandor naranja detrás
+  const cy = TO.y + TO.w * LOGO_RATIO / 2;
+  const fl = p(t, MOVE[0] + MOVE[1] - 0.12, 0.7);
+  set($('eFlare'), Math.sin(Math.PI * fl) * 0.9, `scaleX(${lerp(0.15, 1.3, oCubic(fl))})`, { top: cy + 'px' });
+  set($('eGlow'), oCubic(p(t, MOVE[0] + MOVE[1] - 0.1, 0.8)) * (0.85 + 0.15 * Math.sin(t * 2.2)), 'none', { top: cy - 450 + 'px' });
+  // Línea naranja que crece desde el centro debajo del logo
+  const ln = oExpo(p(t, 11.15, 0.8));
+  set($('eLine'), ln, `scaleX(${ln})`, { top: TO.y + TO.w * LOGO_RATIO * push + 46 + 'px' });
+  // Brillo que recorre el logo
+  const sh = $('eShine'), sw = p(t, 11.7, 0.9);
+  if (active) placeLogo(sh, 1, push);
+  sh.style.opacity = Math.sin(Math.PI * sw) * 0.9;
+  sh.style.clipPath = band(lerp(-30, 120, oCubic(sw)));
+  return active;
 }
 
 const bg = $('bg');
@@ -158,8 +191,8 @@ window.render = async t => {
   // Leve push-in de cámara sobre el fondo
   bg.style.transform = `scale(${1.0 + 0.04 * oCubic(t / 10)})`;
 
-  $('fade').style.opacity = Math.max(1 - oCubic(p(t, 0, 0.5)), p(t, 9.7, 0.3));
-  renderEnd(t);
+  $('fade').style.opacity = Math.max(1 - oCubic(p(t, 0, 0.5)), oCubic(p(t, 9.4, 0.6)));
+  const endLogo = renderEnd(t);
 
   // Destello anamórfico de apertura (pasa de arriba hacia el centro del auto)
   const fl = p(t, 0.15, 0.75);
@@ -170,7 +203,7 @@ window.render = async t => {
 
   // Logo
   const lg = oExpo(p(t, 0.45, 0.9));
-  set($('logo'), lg, `translateX(${lerp(-70, 0, lg)}px)`, { filter: `blur(${lerp(14, 0, lg)}px) drop-shadow(0 6px 18px rgba(0,0,0,.6))` });
+  if (!endLogo) set($('logo'), lg, `translateX(${lerp(-70, 0, lg)}px)`, { filter: `blur(${lerp(14, 0, lg)}px) drop-shadow(0 6px 18px rgba(0,0,0,.6))` });
 
   // Titular superior
   const h1 = oExpo(p(t, 0.7, 0.9));
