@@ -17,6 +17,8 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 await page.goto(pathToFileURL(path.join(dir, html)).href);
 await page.evaluate(() => window.ready);
 const duration = await page.evaluate(() => window.DURATION);
+const sfx = await page.evaluate(() => window.SFX || null);
+if (sfx && !framesArg) fs.writeFileSync(out.replace(/\.mp4$/, '.sfx.json'), JSON.stringify({ duration, sfx }));
 
 const shot = async t => {
   await page.evaluate(t => window.render(t), t);

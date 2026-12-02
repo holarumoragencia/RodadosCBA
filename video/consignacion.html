@@ -24,9 +24,10 @@
   #h1 .a { font-weight: 300; font-size: 98px; letter-spacing: 2px; line-height: 1.05; }
   #h1 .b { font-weight: 800; font-size: 88px; letter-spacing: 1px; line-height: 1.12; color: var(--orange); }
   #card1 { left: 130px; top: 930px; width: 820px; height: 760px; border-radius: 60px; border: 10px solid #fff;
-    background: linear-gradient(165deg, #FFD9AE 0%, #FFB868 100%); box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+    background: linear-gradient(165deg, #FFFFFF 0%, #E9E4DE 100%); box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+  #card1::after { content: ''; position: absolute; left: 50%; top: -10px; width: 160px; height: 10px; margin-left: -80px; border-radius: 0 0 8px 8px; background: var(--orange); }
   #personClip { left: 130px; top: 930px; width: 820px; height: 760px; clip-path: inset(-600px 10px 10px 10px round 0 0 50px 50px); }
-  #person { position: absolute; left: -40px; bottom: 0; width: 900px; filter: drop-shadow(0 20px 30px rgba(90,30,0,.25)); }
+  #person { position: absolute; left: -40px; bottom: 0; width: 900px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); }
   .chip { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 28px; padding: 16px 32px 16px 16px; box-shadow: 0 22px 50px rgba(0,0,0,.4); }
   .chip .th { width: 104px; height: 104px; border-radius: 20px; background: #EFE9E2 url(../assets/consignacion/chrysler-neon.webp) 50% 60%/150% auto no-repeat; flex: none; }
   .chip .t1 { font-weight: 800; font-size: 30px; color: var(--black); letter-spacing: 1px; }
@@ -41,18 +42,20 @@
   #notif1 { right: 50px; top: 1600px; }
 
   /* ---------- Escena 2: nos encargamos de todo ---------- */
-  #s2 { background: var(--cream); }
+  #s2 { background: radial-gradient(circle at 80% 10%, #FFFFFF 0%, #F5F3F0 70%); }
   #h2 { left: 90px; top: 190px; color: var(--black); }
   #h2 .a { font-weight: 300; font-size: 72px; letter-spacing: 3px; line-height: 1.05; }
   #h2 .b { font-weight: 800; font-size: 168px; letter-spacing: 1px; line-height: 1.0; }
   #h2 .b .o { color: var(--orange); }
   .svc { position: absolute; left: 0; width: 1080px; height: 260px; }
-  .svc .box { position: absolute; top: 30px; height: 200px; width: 660px; border-radius: 34px; background: var(--orange); overflow: hidden; box-shadow: 0 24px 44px rgba(120,50,0,.22); }
+  .svc .box { position: absolute; top: 30px; height: 200px; width: 660px; border-radius: 34px; background: #fff; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.05); }
+  .svc .box::before { content: ''; position: absolute; top: 50px; bottom: 50px; width: 9px; border-radius: 5px; background: var(--orange); }
+  .svc.L .box::before { left: 28px; } .svc.R .box::before { right: 28px; }
   .svc .txt { position: absolute; top: 0; height: 200px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; color: var(--black); }
   .svc .txt .k { font-weight: 800; font-size: 54px; letter-spacing: 2px; line-height: 1; }
-  .svc .txt .s { font-weight: 500; font-size: 30px; letter-spacing: .5px; margin-top: 10px; opacity: .82; }
-  .svc.L .box { left: 90px; } .svc.L .txt { left: 56px; }
-  .svc.R .box { right: 90px; } .svc.R .txt { right: 56px; text-align: right; }
+  .svc .txt .s { font-weight: 500; font-size: 30px; letter-spacing: .5px; margin-top: 10px; color: #77756F; }
+  .svc.L .box { left: 90px; } .svc.L .txt { left: 66px; }
+  .svc.R .box { right: 90px; } .svc.R .txt { right: 66px; text-align: right; }
   .obj { position: absolute; }
   /* objetos "reales" que acompañan cada servicio */
   .photo { width: 290px; height: 250px; border-radius: 34px; border: 9px solid #fff; box-shadow: 0 26px 46px rgba(0,0,0,.28); overflow: hidden; background: #fff; }
@@ -63,7 +66,7 @@
   .mini .isl { position: absolute; left: 50%; top: 10px; width: 64px; height: 18px; margin-left: -32px; border-radius: 10px; background: #121311; z-index: 2; }
   .mini .hd { height: 64px; display: flex; align-items: flex-end; padding: 0 14px 8px; gap: 8px; font-weight: 800; font-size: 13px; color: var(--black); }
   .mini .hd i { width: 22px; height: 22px; border-radius: 50%; background: var(--black) url(../assets/brand/logo-rodados-blanco.png) center/90% auto no-repeat; }
-  .mini .post { height: 190px; background: linear-gradient(160deg, #FFB868, #FF7F00); position: relative; }
+  .mini .post { height: 190px; background: url(../assets/consignacion/placa-amarok.webp) center/cover; position: relative; }
   .mini .post img { position: absolute; left: 50%; bottom: 18px; width: 240px; transform: translateX(-50%); }
   .mini .tag { position: absolute; left: 12px; top: 12px; background: var(--black); color: var(--orange); font-weight: 800; font-size: 13px; letter-spacing: 1px; padding: 6px 10px; border-radius: 10px; }
   .mini .ln { height: 12px; border-radius: 6px; background: #E8E4DF; margin: 14px 14px 0; }
@@ -79,14 +82,14 @@
   .doc .sl { position: absolute; left: 24px; right: 24px; bottom: 34px; height: 3px; background: #CFC8BF; }
 
   /* ---------- Escena 3: el chat ---------- */
-  #s3 { background: radial-gradient(circle at 80% 15%, #FF9A30 0%, var(--orange) 50%, #F27200 100%); }
+  #s3 { background: radial-gradient(circle at 80% 15%, #FFFFFF 0%, #F3F1EE 75%); }
   #h3 { left: 90px; top: 200px; }
   #h3 .a { font-weight: 800; font-size: 170px; letter-spacing: 2px; line-height: 1.0; color: var(--black); }
-  #h3 .b { font-weight: 600; font-size: 54px; letter-spacing: 3px; line-height: 1.2; color: #fff; margin-top: 18px; }
-  #h3 .c { font-weight: 800; font-size: 100px; letter-spacing: 2px; line-height: 1.05; color: #fff; }
+  #h3 .b { font-weight: 600; font-size: 54px; letter-spacing: 3px; line-height: 1.2; color: #77756F; margin-top: 18px; }
+  #h3 .c { font-weight: 800; font-size: 100px; letter-spacing: 2px; line-height: 1.05; color: var(--orange); }
   #phone { left: 100px; top: 70px; width: 880px; height: 1800px; border-radius: 120px; background: #111210; padding: 22px;
-    box-shadow: 0 50px 100px rgba(90,30,0,.45), inset 0 0 0 3px #3a3b38; transform-origin: 50% 0; }
-  #screen { position: relative; width: 100%; height: 100%; border-radius: 100px; overflow: hidden; background: #F4F1EC; }
+    box-shadow: 0 50px 100px rgba(0,0,0,.28), inset 0 0 0 3px #3a3b38; transform-origin: 50% 0; }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 100px; overflow: hidden; background: #EFECE7; }
   #island { position: absolute; left: 50%; top: 26px; width: 230px; height: 66px; margin-left: -115px; border-radius: 34px; background: #111210; z-index: 5; }
   #status { position: absolute; left: 0; right: 0; top: 0; height: 110px; display: flex; justify-content: space-between; align-items: center; padding: 18px 80px 0; font-weight: 700; font-size: 30px; color: var(--black); }
   #chatHead { position: absolute; left: 0; right: 0; top: 110px; height: 140px; background: #fff; display: flex; align-items: center; gap: 24px; padding: 0 40px; border-bottom: 2px solid #ECE7E1; }
@@ -98,15 +101,15 @@
   #chat { position: absolute; left: 0; right: 0; top: 250px; bottom: 680px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 0 30px; }
   .bw { overflow: hidden; flex: none; }
   .bub { display: inline-block; max-width: 640px; font-size: 36px; line-height: 1.32; padding: 24px 32px; border-radius: 40px; margin-top: 18px; font-weight: 500; }
-  .me { text-align: right; } .me .bub { background: var(--orange); color: var(--black); border-bottom-right-radius: 12px; text-align: left; transform-origin: 100% 100%; }
+  .me { text-align: right; } .me .bub { background: var(--black); color: #fff; border-bottom-right-radius: 12px; text-align: left; transform-origin: 100% 100%; }
   .them .bub { background: #fff; color: var(--black); border-bottom-left-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.06); transform-origin: 0 100%; }
   .bub b { font-weight: 800; }
-  .bub .pic { width: 560px; height: 300px; border-radius: 26px; margin-bottom: 18px; background: linear-gradient(160deg, #FFD9AE, #FFB060); position: relative; overflow: hidden; }
-  .bub .pic img { position: absolute; left: 50%; bottom: 24px; width: 500px; transform: translateX(-50%); }
-  .bub .pic span { position: absolute; left: 18px; top: 18px; background: var(--black); color: var(--orange); font-weight: 800; font-size: 22px; letter-spacing: 2px; padding: 10px 16px; border-radius: 14px; }
+  .bub.img { padding: 14px 14px 24px; }
+  .bub .pic { width: 520px; height: 520px; border-radius: 30px; margin-bottom: 18px; background: url(../assets/consignacion/placa-amarok.webp) center/cover; }
+  .bub.img .cap { padding: 0 18px; }
   .dots { display: inline-flex; gap: 12px; padding: 30px 34px; }
   .dots i { width: 16px; height: 16px; border-radius: 50%; background: #9a9892; }
-  #inputBar { position: absolute; left: 0; right: 0; bottom: 560px; height: 120px; display: flex; align-items: center; gap: 20px; padding: 0 30px; background: #F4F1EC; }
+  #inputBar { position: absolute; left: 0; right: 0; bottom: 560px; height: 120px; display: flex; align-items: center; gap: 20px; padding: 0 30px; background: #EFECE7; }
   #field { flex: 1; height: 84px; border-radius: 42px; background: #fff; border: 2px solid #E4DED6; display: flex; align-items: center; padding: 0 32px; font-size: 34px; font-weight: 500; color: var(--black); white-space: nowrap; overflow: hidden; }
   #field .ph { color: #a9a49c; }
   #caret { display: inline-block; width: 3px; height: 40px; background: var(--orange); margin-left: 3px; vertical-align: middle; }
@@ -118,7 +121,7 @@
   .key.on { background: #BDB9B2; }
 
   /* ---------- Escena 4: cierre ---------- */
-  #s4 { background: radial-gradient(circle at 50% 46%, #2c2d2a 0%, var(--black) 62%); }
+  #s4 { background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #EEEBE6 70%); }
   #logoBig { left: 240px; top: 760px; width: 600px; }
   #slogan { left: 0; width: 1080px; top: 1090px; text-align: center; }
   .pill { display: inline-flex; align-items: center; gap: 14px; background: var(--orange); color: var(--black); border-radius: 60px;
@@ -135,6 +138,7 @@
   <filter id="mb1" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
   <filter id="mb2" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
   <filter id="mb3" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+  <filter id="mb4" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
 </svg>
 <div id="stage">
 
@@ -190,9 +194,8 @@
   </div>
 
   <!-- Escena 4: cierre -->
-  <div id="wipe" class="abs"></div>
   <div id="s4" class="scene">
-    <img id="logoBig" class="abs" src="../assets/brand/logo-rodados-blanco.png">
+    <img id="logoBig" class="abs" src="../assets/brand/logo-rodados-negro.png">
     <div id="slogan" class="abs"><span class="pill"><span class="tri"></span>DEJÁ TU AUTO EN CONSIGNACIÓN</span></div>
   </div>
 
@@ -240,7 +243,7 @@ function whipState(at, dir) {
 const OBJ = {
   alistaje: `<div class="obj photo"><div class="im"></div></div>`,
   publicidad: `<div class="obj mini"><div class="scr"><div class="isl"></div><div class="hd"><i></i>rodadoscordoba</div>
-    <div class="post"><span class="tag">EN VENTA</span><img src="../assets/consignacion/chrysler-neon.webp"></div>
+    <div class="post"></div>
     <div class="lk"><b></b><b></b><b></b></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>`,
   venta: `<img class="obj carObj" src="../assets/consignacion/toyota-sw4.webp">`,
   transferencia: `<div class="obj doc"><div class="dt">FORMULARIO</div><div class="dn">08</div>
@@ -273,12 +276,12 @@ const CHAT = [
   { who: 'them', at: 5.6, dots: 0.7, html: '¡Hola! Qué bueno 🙌 Nosotros nos encargamos de todo: <b>alistaje, publicidad, venta y transferencia.</b>' },
   { who: 'me', at: 7.5, type: 0.8, text: '¿Y cuándo firmo?' },
   { who: 'them', at: 8.4, dots: 0.6, html: 'Firmás recién <b>cuando te entregamos el dinero</b> 🤝' },
-  { who: 'them', at: 9.4, dots: 0.6, html: '<div class="pic"><span>EN VENTA</span><img src="../assets/consignacion/chrysler-neon.webp"></div>¡Listo! Tu auto <b>ya está publicado</b> 🚗' },
+  { who: 'them', at: 9.4, dots: 0.6, img: true, html: '<div class="pic"></div><div class="cap">¡Listo! Tu auto <b>ya está en venta</b> 🚗</div>' },
 ];
 const chatEls = CHAT.map(c => {
   const w = document.createElement('div');
   w.className = `bw ${c.who}`;
-  w.innerHTML = `<div class="bub">${c.html || c.text}</div>`;
+  w.innerHTML = `<div class="bub${c.img ? ' img' : ''}">${c.html || c.text}</div>`;
   $('chat').appendChild(w);
   let d = null;
   if (c.dots) {
@@ -338,9 +341,9 @@ function render(time) {
   });
 
   // ================= Escena 3 =================
-  const r3 = t - T.s3, s3in = whipState(T.s3, 1);
-  css($('s3'), { display: t >= T.s3 && t < T.s4 + 0.7 ? 'block' : 'none' });
-  whip($('s3'), 'mb3', s3in.x, s3in.blur);
+  const r3 = t - T.s3, s3in = whipState(T.s3, 1), s3out = whipState(T.s4, -1);
+  css($('s3'), { display: t >= T.s3 && t < T.s4 + T.whip ? 'block' : 'none' });
+  whip($('s3'), 'mb3', s3in.x + s3out.x, Math.max(s3in.blur, s3out.blur));
   words('#h3 .a', T.s3 + 0.3, 0.1, 0.5);
   words('#h3 .b', T.s3 + 0.6, 0.12);
   words('#h3 .c', T.s3 + 0.95, 0.14, 0.5);
@@ -380,12 +383,12 @@ function render(time) {
   css($('send'), { transform: `scale(${sendHit ? 0.88 : 1})` });
 
   // ================= Escena 4 =================
-  const wp = eInOut(prog(t, T.s4, T.s4 + 0.6));
-  css($('wipe'), { display: t >= T.s4 ? 'block' : 'none', transform: `scale(${lerp(0, 46, wp)})` });
-  css($('s4'), { display: t >= T.s4 + 0.6 ? 'block' : 'none' });
+  const s4in = whipState(T.s4, 1);
+  css($('s4'), { display: t >= T.s4 ? 'block' : 'none' });
+  whip($('s4'), 'mb4', s4in.x, s4in.blur);
   const lg = eBack(prog(t, T.s4 + 0.45, T.s4 + 1.05));
   css($('logoBig'), { opacity: prog(t, T.s4 + 0.45, T.s4 + 0.65), transform: `scale(${lerp(.6, 1, lg)})`,
-    filter: `drop-shadow(0 0 ${lerp(0, 40, Math.sin(prog(t, T.s4 + 1.1, DURATION) * Math.PI))}px rgba(255,127,0,.35))` });
+    filter: `drop-shadow(0 0 ${lerp(0, 40, Math.sin(prog(t, T.s4 + 1.1, DURATION) * Math.PI))}px rgba(255,127,0,.25))` });
   const sg = eBack(prog(t, T.s4 + 1.0, T.s4 + 1.45));
   css($('slogan'), { opacity: prog(t, T.s4 + 1.0, T.s4 + 1.15), transform: `scale(${lerp(.5, 1, sg)})` });
 
@@ -407,6 +410,21 @@ function measure() {
   s4.style.display = p4;
 }
 
+// ---------- Sonidos (se exportan para mezclar el audio) ----------
+const SFX = [];
+[T.s2, T.s3, T.s4].forEach(at => SFX.push({ t: at - 0.08, type: 'whoosh' }));
+SFX.push({ t: 0.62, type: 'pop', v: 0.8 }, { t: 1.55, type: 'pop', v: 0.6 }, { t: 2.15, type: 'notif' });
+SERVICES.forEach((s, i) => SFX.push({ t: T.s2 + 0.95 + i * 0.85, type: 'pop', v: 0.55 + i * 0.05 }));
+SFX.push({ t: T.s3 + 1.5, type: 'swish' });
+CHAT.forEach(c => {
+  if (c.type) {
+    const ts = c.at - c.type - 0.2, te = c.at - 0.2;
+    for (let n = 1; n <= c.text.length; n++) SFX.push({ t: T.s3 + ts + (n / c.text.length) * (te - ts), type: 'key' });
+    SFX.push({ t: T.s3 + c.at, type: 'sent' });
+  } else SFX.push({ t: T.s3 + c.at, type: 'recv' });
+});
+SFX.push({ t: T.s4 + 0.45, type: 'hit' });
+window.SFX = SFX;
 window.DURATION = DURATION;
 window.render = render;
 const PRELOAD = ['fondo-interior-oscuro.webp', 'chrysler-neon.webp'].map(f => { const i = new Image(); i.src = '../assets/consignacion/' + f; return i; });
