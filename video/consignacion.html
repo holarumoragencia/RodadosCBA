@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rodados Córdoba — Consignación</title>
+<style>
+  @font-face { font-family: M; font-weight: 300; src: url(fonts/montserrat-latin-300-normal.woff2); }
+  @font-face { font-family: M; font-weight: 500; src: url(fonts/montserrat-latin-500-normal.woff2); }
+  @font-face { font-family: M; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+  @font-face { font-family: M; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: M; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+  :root { --orange: #FF7F00; --black: #1D1E1C; --white: #F3F2F3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: M, sans-serif; }
+  .abs { position: absolute; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  .bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  /* máscara para que cada palabra suba desde abajo */
+  .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 2px; }
+  .w { display: inline-block; }
+
+  /* ---------- Escena 1: dejá tu auto en consignación ---------- */
+  #s1bg { background-image: url(../assets/consignacion/fondo-auto-negro-oscuro.webp); transform-origin: 70% 70%; }
+  #s1shade { inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.35) 100%); }
+  #h1 { left: 90px; top: 210px; color: var(--white); }
+  #h1 .a { font-weight: 300; font-size: 96px; letter-spacing: 2px; line-height: 1.05; }
+  #h1 .b { font-weight: 800; font-size: 88px; letter-spacing: 1px; line-height: 1.1; color: var(--orange); }
+  #card1 { left: 110px; top: 660px; width: 860px; height: 820px; border-radius: 64px; border: 10px solid #fff;
+    background: radial-gradient(circle at 50% 30%, #FF9B33 0%, #FF7F00 55%, #E86A00 100%); box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+  #card1 .ring { position: absolute; left: 50%; top: 42%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; border: 3px solid rgba(255,255,255,.28); }
+  #card1 .ring.r2 { width: 440px; height: 440px; margin: -220px 0 0 -220px; }
+  .car { position: absolute; left: 40px; top: 0; width: 1000px; height: 1920px; pointer-events: none; }
+  .car img { position: absolute; left: 50%; bottom: 470px; transform: translateX(-50%); width: 1000px; filter: drop-shadow(0 30px 24px rgba(60,20,0,.5)); }
+  #chip1 { left: 60px; top: 600px; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 26px; padding: 14px 30px 14px 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  #chip1 .th { width: 92px; height: 92px; border-radius: 18px; background: url(../assets/consignacion/fondo-interior-claro.webp) 35% 40%/260% auto; filter: contrast(1.25) saturate(1.2) brightness(.92); }
+  #chip1 .t1 { font-weight: 800; font-size: 30px; color: var(--black); letter-spacing: 1px; }
+  #chip1 .t2 { font-weight: 600; font-size: 24px; color: var(--orange); letter-spacing: 1px; margin-top: 2px; }
+  .notif { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 30px; padding: 22px 34px 22px 22px; box-shadow: 0 22px 50px rgba(0,0,0,.38); }
+  .notif .ic { width: 78px; height: 78px; border-radius: 22px; background: var(--orange); display: flex; align-items: center; justify-content: center; flex: none; }
+  .notif .t1 { font-weight: 800; font-size: 28px; color: var(--black); letter-spacing: .5px; }
+  .notif .t1 span { font-weight: 500; color: #8a8a88; font-size: 24px; margin-left: 8px; }
+  .notif .t2 { font-weight: 500; font-size: 28px; color: #3a3b39; margin-top: 4px; white-space: nowrap; }
+  #notif1 { right: 50px; top: 1395px; }
+
+  /* ---------- Escena 2: nos encargamos de todo ---------- */
+  #s2bg { background-image: url(../assets/consignacion/fondo-auto-negro-claro.webp); }
+  #s2wash { inset: 0; background: linear-gradient(180deg, rgba(243,242,243,.92) 0%, rgba(243,242,243,.6) 45%, rgba(243,242,243,.75) 100%); }
+  #h2 { left: 0; width: 1080px; top: 200px; text-align: center; color: var(--black); }
+  #h2 .a { font-weight: 300; font-size: 80px; letter-spacing: 4px; line-height: 1.05; }
+  #h2 .b { font-weight: 800; font-size: 150px; letter-spacing: 2px; line-height: 1.0; color: var(--orange); }
+  .row { position: absolute; width: 1080px; height: 220px; left: 0; }
+  .pillS { position: absolute; top: 20px; height: 180px; width: 800px; border-radius: 90px; background: var(--black); overflow: hidden; box-shadow: 0 22px 40px rgba(0,0,0,.25); }
+  .pillS .tx { position: absolute; top: 0; height: 180px; display: flex; align-items: center; color: var(--white); font-weight: 800; font-size: 60px; letter-spacing: 3px; white-space: nowrap; }
+  .pillS .tx b { color: var(--orange); font-weight: 800; }
+  .icon { position: absolute; top: 0; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFA040, #FF7F00 60%, #E56800); border: 9px solid #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+  .icon svg { position: absolute; left: 35px; top: 35px; width: 132px; height: 132px; overflow: visible; }
+  .row.L .pillS { left: 90px; } .row.L .pillS .tx { left: 70px; } .row.L .icon { left: 790px; }
+  .row.R .pillS { right: 90px; } .row.R .pillS .tx { right: 70px; } .row.R .icon { left: 70px; }
+
+  /* ---------- Escena 3: firmás cuando te entregamos el dinero ---------- */
+  #s3 { background: radial-gradient(circle at 70% 25%, #FF9A30 0%, #FF7F00 45%, #EE6E00 100%); }
+  #s3 .deco { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.22); }
+  #h3 { left: 90px; top: 190px; }
+  #h3 .a { font-weight: 800; font-size: 170px; letter-spacing: 2px; line-height: 1.0; color: var(--black); }
+  #h3 .b { font-weight: 600; font-size: 54px; letter-spacing: 3px; line-height: 1.2; color: #fff; margin-top: 18px; }
+  #h3 .c { font-weight: 800; font-size: 100px; letter-spacing: 2px; line-height: 1.05; color: #fff; }
+  #card3 { left: 110px; top: 820px; width: 860px; height: 860px; border-radius: 64px; border: 10px solid #fff; overflow: hidden;
+    background: url(../assets/consignacion/cliente-celular.jpg) 66% 50%/auto 100%; box-shadow: 0 40px 80px rgba(80,30,0,.45); }
+  #card3 .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+  #notif3 { left: 60px; top: 1530px; }
+  #stamp { left: 680px; top: 760px; background: var(--black); color: var(--orange); font-weight: 800; font-size: 40px; letter-spacing: 4px; border-radius: 40px; padding: 22px 40px; display: flex; align-items: center; gap: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+
+  /* ---------- Escena 4: cierre ---------- */
+  #s4 { background: radial-gradient(circle at 50% 46%, #2c2d2a 0%, var(--black) 62%); }
+  #logoBig { left: 240px; top: 760px; width: 600px; }
+  #slogan { left: 0; width: 1080px; top: 1090px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; background: var(--orange); color: var(--black); border-radius: 60px;
+    padding: 18px 34px 18px 28px; font-weight: 800; letter-spacing: 2px; box-shadow: 0 10px 24px rgba(0,0,0,.35); white-space: nowrap; }
+  .tri { width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 19px solid var(--black); }
+  #wipe { left: 540px; top: 960px; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--black); }
+
+  #grain { left: -200px; top: -200px; width: 1480px; height: 2320px; background: url(grain.png); opacity: .06; mix-blend-mode: overlay; pointer-events: none; }
+  #fade { inset: 0; background: #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="mb1" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+  <filter id="mb2" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+  <filter id="mb3" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+</svg>
+<div id="stage">
+
+  <!-- Escena 1 -->
+  <div id="s1" class="scene">
+    <div id="s1bg" class="bg"></div>
+    <div id="s1shade" class="abs"></div>
+    <div id="h1" class="abs">
+      <div class="a"><span class="m"><span class="w">DEJÁ</span></span> <span class="m"><span class="w">TU</span></span> <span class="m"><span class="w">AUTO</span></span></div>
+      <div class="b"><span class="m"><span class="w">EN</span></span> <span class="m"><span class="w">CONSIGNACIÓN</span></span></div>
+    </div>
+    <div id="card1" class="abs"><div class="ring"></div><div class="ring r2"></div></div>
+    <div id="cars"></div>
+    <div id="chip1" class="abs"><div class="th"></div><div><div class="t1">ALISTAJE</div><div class="t2">COMPLETO ✓</div></div></div>
+    <div id="notif1" class="abs notif">
+      <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1D1E1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 23 L18 33 L36 12"/></svg></div>
+      <div><div class="t1">Rodados Córdoba<span>· ahora</span></div><div class="t2">Tu auto ya está publicado</div></div>
+    </div>
+  </div>
+
+  <!-- Escena 2 -->
+  <div id="s2" class="scene">
+    <div id="s2bg" class="bg"></div>
+    <div id="s2wash" class="abs"></div>
+    <div id="h2" class="abs">
+      <div class="a"><span class="m"><span class="w">NOS</span></span> <span class="m"><span class="w">ENCARGAMOS</span></span></div>
+      <div class="b"><span class="m"><span class="w">DE</span></span> <span class="m"><span class="w">TODO</span></span></div>
+    </div>
+    <div id="rows"></div>
+  </div>
+
+  <!-- Escena 3 -->
+  <div id="s3" class="scene">
+    <div class="deco" style="left:560px;top:-160px;width:760px;height:760px"></div>
+    <div class="deco" style="left:700px;top:-20px;width:480px;height:480px"></div>
+    <div id="h3" class="abs">
+      <div class="a"><span class="m"><span class="w">FIRMÁS</span></span></div>
+      <div class="b"><span class="m"><span class="w">CUANDO</span></span> <span class="m"><span class="w">TE</span></span> <span class="m"><span class="w">ENTREGAMOS</span></span></div>
+      <div class="c"><span class="m"><span class="w">EL</span></span> <span class="m"><span class="w">DINERO</span></span></div>
+    </div>
+    <div id="card3" class="abs"><div class="tint"></div></div>
+    <div id="stamp" class="abs"><svg width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#FF7F00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 23 L18 33 L36 12"/></svg>VENDIDO</div>
+    <div id="notif3" class="abs notif">
+      <div class="ic"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#1D1E1C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="40" height="24" rx="4"/><circle cx="23" cy="23" r="6"/><path d="M10 17 v0 M36 29 v0"/></svg></div>
+      <div><div class="t1">Rodados Córdoba<span>· ahora</span></div><div class="t2">Tu dinero está listo. ¡Pasá a firmar!</div></div>
+    </div>
+  </div>
+
+  <!-- Escena 4 -->
+  <div id="wipe" class="abs"></div>
+  <div id="s4" class="scene">
+    <img id="logoBig" class="abs" src="../assets/brand/logo-rodados-blanco.png">
+    <div id="slogan" class="abs"><span class="pill"><span class="tri"></span>DEJÁ TU AUTO EN CONSIGNACIÓN</span></div>
+  </div>
+
+  <div id="grain" class="abs"></div>
+  <div id="fade" class="abs"></div>
+</div>
+
+<script>
+const DURATION = 15.4;
+const T = { s2: 4.1, s3: 8.3, s4: 12.4, whip: 0.5 };
+
+// --- utilidades ---
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eOut5 = p => 1 - Math.pow(1 - p, 5);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const $ = id => document.getElementById(id);
+const css = (el, o) => Object.assign(el.style, o);
+
+// Palabras que suben desde abajo dentro de su máscara, escalonadas
+function words(sel, t0, step, dur = 0.45) {
+  document.querySelectorAll(sel + ' .w').forEach((w, k) => {
+    const p = eOut5(prog(t, t0 + k * step, t0 + k * step + dur));
+    css(w, { transform: `translateY(${lerp(105, 0, p)}%)` });
+  });
+}
+let t = 0;
+
+// Pop con rebote (escala + opacidad)
+const pop = (el, a, d = 0.45, from = 0.4, origin) => {
+  const p = eBack(prog(t, a, a + d));
+  css(el, { opacity: prog(t, a, a + 0.12), transform: `scale(${lerp(from, 1, p)})`, ...(origin ? { transformOrigin: origin } : {}) });
+};
+
+// Desenfoque de movimiento horizontal para los barridos entre escenas
+function motionBlur(id, amount) { document.querySelector(`#${id} feGaussianBlur`).setAttribute('stdDeviation', `${amount.toFixed(1)} 0`); }
+function whip(el, filterId, xPx, speed) {
+  const b = Math.min(60, Math.abs(speed));
+  css(el, { transform: `translateX(${xPx}px)`, filter: b > 0.5 ? `url(#${filterId})` : 'none' });
+  motionBlur(filterId, b);
+}
+// posición y "velocidad" de una transición tipo barrido
+function whipState(t, at, dir) {        // dir = -1 sale, +1 entra
+  const p = prog(t, at, at + T.whip), e = eInOut(p);
+  const dp = 0.002, v = Math.abs(eInOut(clamp(p + dp)) - eInOut(clamp(p - dp))) / (2 * dp);
+  return { x: dir < 0 ? lerp(0, -1080, e) : lerp(1080, 0, e), blur: v * 28 * (p > 0 && p < 1 ? 1 : 0) };
+}
+
+// --- autos de la escena 1 ---
+const CARS = [
+  { src: 'chrysler-neon.webp', w: 1000, in: 0.95 },
+  { src: 'toyota-corolla.webp', w: 960, in: 2.05 },
+  { src: 'toyota-sw4.webp', w: 900, in: 3.1 },
+];
+const carEls = CARS.map(c => {
+  const d = document.createElement('div');
+  d.className = 'car';
+  d.innerHTML = `<img src="../assets/consignacion/${c.src}" style="width:${c.w}px">`;
+  $('cars').appendChild(d);
+  return d;
+});
+
+// --- servicios de la escena 2 ---
+const ICONS = {
+  // brillo / detalle
+  alistaje: '<path d="M66 8 L76 44 L112 54 L76 64 L66 100 L56 64 L20 54 L56 44 Z"/><path d="M110 88 L114 100 L126 104 L114 108 L110 120 L106 108 L94 104 L106 100 Z"/><path d="M24 92 L27 101 L36 104 L27 107 L24 116 L21 107 L12 104 L21 101 Z"/>',
+  // megáfono
+  publicidad: '<path d="M18 52 L18 82 L40 82 L92 112 L92 22 L40 52 Z"/><path d="M40 82 L50 120 L66 120 L58 88"/><path d="M108 50 Q120 67 108 84"/><path d="M118 36 Q138 67 118 98"/>',
+  // etiqueta de precio
+  venta: '<path d="M70 12 L120 12 L120 62 L62 120 L12 70 Z"/><circle cx="98" cy="34" r="8"/><path d="M76 56 Q66 48 58 56 Q52 64 62 68 Q74 72 68 82 Q60 90 50 82"/><path d="M63 46 L63 52 M63 86 L63 92"/>',
+  // documento + birome
+  transferencia: '<path d="M24 10 L78 10 L100 32 L100 122 L24 122 Z"/><path d="M78 10 L78 32 L100 32"/><path d="M40 52 L84 52 M40 72 L84 72 M40 92 L62 92"/><path d="M128 56 L84 112 L76 124 L88 118 L132 62 Z"/>',
+};
+const SERVICES = [
+  { key: 'alistaje', label: 'ALISTAJE', side: 'L' },
+  { key: 'publicidad', label: 'PUBLICIDAD', side: 'R' },
+  { key: 'venta', label: 'VENTA', side: 'L' },
+  { key: 'transferencia', label: 'TRANSFERENCIA', side: 'R' },
+];
+const ROW_TOP = 620, ROW_GAP = 280;
+const rowEls = SERVICES.map((s, i) => {
+  const r = document.createElement('div');
+  r.className = `row ${s.side}`;
+  r.style.top = `${ROW_TOP + i * ROW_GAP}px`;
+  r.innerHTML = `<div class="pillS"><div class="tx">${s.label}</div></div>
+    <div class="icon"><svg viewBox="0 0 132 132" fill="none" stroke="#1D1E1C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.key]}</svg></div>`;
+  $('rows').appendChild(r);
+  return r;
+});
+
+function render(time) {
+  t = time;
+
+  // ================= Escena 1 (0 – s2) =================
+  const s1out = whipState(t, T.s2, -1);
+  css($('s1'), { display: t < T.s2 + T.whip ? 'block' : 'none' });
+  whip($('s1'), 'mb1', s1out.x, s1out.blur);
+  css($('s1bg'), { transform: `scale(${lerp(1.15, 1.0, eOut(prog(t, 0, 4.6)))})` });
+  words('#h1 .a', 0.05, 0.14);
+  words('#h1 .b', 0.45, 0.16, 0.5);
+
+  const cd = eBack(prog(t, 0.55, 1.05));
+  css($('card1'), { opacity: prog(t, 0.55, 0.7), transform: `translateY(${lerp(140, 0, cd)}px) scale(${lerp(.85, 1, cd)})` });
+  $('card1').querySelectorAll('.ring').forEach((r, k) => css(r, { transform: `scale(${1 + 0.04 * Math.sin(t * 2.4 + k * 1.6)})` }));
+
+  carEls.forEach((el, i) => {
+    const c = CARS[i], next = CARS[i + 1];
+    const pin = eOut5(prog(t, c.in, c.in + 0.55));
+    let x = i === 0 ? 0 : lerp(1100, 0, pin);
+    let y = i === 0 ? lerp(260, 0, pin) : 0;
+    let s = lerp(0.8, 1, pin);
+    let o = i === 0 ? prog(t, c.in, c.in + 0.2) : 1;
+    if (next) {
+      const pout = eInOut(prog(t, next.in - 0.05, next.in + 0.45));
+      x += lerp(0, -1150, pout); s *= lerp(1, 0.85, pout);
+    }
+    const bob = Math.sin((t - c.in) * 2.6) * 5;
+    const vis = t >= c.in && x > -1140 && x < 1099;
+    css(el, { display: vis ? 'block' : 'none', opacity: o, transform: `translate(${x}px, ${y + bob}px) scale(${s})` });
+  });
+
+  pop($('chip1'), 1.45, 0.45, 0.3, '0% 50%');
+  css($('chip1'), { transform: $('chip1').style.transform + ` translateY(${Math.sin(t * 2) * 6}px)` });
+  pop($('notif1'), 1.9, 0.5, 0.3, '100% 50%');
+  css($('notif1'), { transform: $('notif1').style.transform + ` translateY(${Math.sin(t * 2 + 1.5) * 6}px)` });
+
+  // ================= Escena 2 (s2 – s3) =================
+  const s2in = whipState(t, T.s2, 1), s2out = whipState(t, T.s3, -1);
+  css($('s2'), { display: t >= T.s2 && t < T.s3 + T.whip ? 'block' : 'none' });
+  whip($('s2'), 'mb2', s2in.x + s2out.x, Math.max(s2in.blur, s2out.blur));
+  words('#h2 .a', T.s2 + 0.25, 0.14);
+  words('#h2 .b', T.s2 + 0.5, 0.16, 0.5);
+
+  rowEls.forEach((r, i) => {
+    const a = T.s2 + 0.95 + i * 0.6;
+    const side = SERVICES[i].side;
+    const icon = r.querySelector('.icon'), pill = r.querySelector('.pillS'), tx = r.querySelector('.tx');
+    const ip = eBack(prog(t, a, a + 0.45));
+    css(icon, { opacity: prog(t, a, a + 0.1), transform: `scale(${lerp(0.2, 1, ip)}) rotate(${lerp(side === 'L' ? -40 : 40, 0, eOut(prog(t, a, a + 0.5)))}deg)` });
+    const pp = eOut5(prog(t, a + 0.12, a + 0.6));
+    css(pill, { width: `${lerp(180, 800, pp)}px`, opacity: prog(t, a + 0.1, a + 0.18) });
+    const tp = eOut5(prog(t, a + 0.3, a + 0.7));
+    css(tx, { opacity: tp, transform: `translateX(${lerp(side === 'L' ? -60 : 60, 0, tp)}px)` });
+    r.querySelectorAll('svg > *').forEach(p => {
+      const len = p.getTotalLength ? p.getTotalLength() : 400;
+      const dp = eOut(prog(t, a + 0.15, a + 0.85));
+      p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - dp);
+    });
+    css(r, { transform: `translateY(${Math.sin(t * 2 + i) * 4}px)` });
+  });
+
+  // ================= Escena 3 (s3 – s4) =================
+  const s3in = whipState(t, T.s3, 1);
+  css($('s3'), { display: t >= T.s3 && t < T.s4 + 0.7 ? 'block' : 'none' });
+  whip($('s3'), 'mb3', s3in.x, s3in.blur);
+  words('#h3 .a', T.s3 + 0.25, 0.1, 0.5);
+  words('#h3 .b', T.s3 + 0.55, 0.12);
+  words('#h3 .c', T.s3 + 0.9, 0.14, 0.5);
+  const c3 = eBack(prog(t, T.s3 + 0.7, T.s3 + 1.25));
+  css($('card3'), { opacity: prog(t, T.s3 + 0.7, T.s3 + 0.85), transform: `translateY(${lerp(160, 0, c3)}px) scale(${lerp(.85, 1, c3)})`,
+    backgroundSize: `auto ${lerp(100, 108, prog(t, T.s3 + 0.7, T.s4))}%` });
+  pop($('stamp'), T.s3 + 1.9, 0.45, 2.2, '50% 50%');
+  css($('stamp'), { transform: $('stamp').style.transform + ` rotate(${lerp(-14, -6, eOut(prog(t, T.s3 + 1.9, T.s3 + 2.3)))}deg)` });
+  pop($('notif3'), T.s3 + 1.45, 0.5, 0.3, '0% 50%');
+  css($('notif3'), { transform: $('notif3').style.transform + ` translateY(${Math.sin(t * 2 + 0.5) * 6}px)` });
+  document.querySelectorAll('#s3 .deco').forEach((d, k) => css(d, { transform: `scale(${1 + 0.05 * Math.sin(t * 1.8 + k)})` }));
+
+  // ================= Escena 4: cierre =================
+  const wp = eInOut(prog(t, T.s4, T.s4 + 0.6));
+  css($('wipe'), { display: t >= T.s4 ? 'block' : 'none', transform: `scale(${lerp(0, 46, wp)})` });
+  css($('s4'), { display: t >= T.s4 + 0.6 ? 'block' : 'none' });
+  const lg = eBack(prog(t, T.s4 + 0.45, T.s4 + 1.05));
+  css($('logoBig'), { opacity: prog(t, T.s4 + 0.45, T.s4 + 0.65), transform: `scale(${lerp(.6, 1, lg)})`,
+    filter: `drop-shadow(0 0 ${lerp(0, 40, Math.sin(prog(t, T.s4 + 1.1, DURATION) * Math.PI))}px rgba(255,127,0,.35))` });
+  const sg = eBack(prog(t, T.s4 + 1.0, T.s4 + 1.45));
+  css($('slogan'), { opacity: prog(t, T.s4 + 1.0, T.s4 + 1.15), transform: `scale(${lerp(.5, 1, sg)})` });
+
+  const g = Math.floor(t * 30) * 7919 % 400;
+  css($('grain'), { transform: `translate(${g % 200}px, ${(g * 3) % 200}px)` });
+  css($('fade'), { opacity: prog(t, DURATION - 0.35, DURATION) });
+}
+
+// El slogan del cierre nunca más ancho que el logo
+function fitSlogan() {
+  const s4 = $('s4'), prev = s4.style.display, pill = document.querySelector('#slogan .pill');
+  s4.style.display = 'block';
+  const max = $('logoBig').offsetWidth * 0.98;
+  let fs = 40; pill.style.fontSize = fs + 'px';
+  while (pill.offsetWidth > max && fs > 10) pill.style.fontSize = (fs -= 0.5) + 'px';
+  s4.style.display = prev;
+}
+
+window.DURATION = DURATION;
+window.render = render;
+const PRELOAD = ['fondo-auto-negro-oscuro.webp', 'fondo-auto-negro-claro.webp', 'fondo-interior-claro.webp', 'cliente-celular.jpg']
+  .map(f => { const i = new Image(); i.src = '../assets/consignacion/' + f; return i; });
+window.ready = Promise.all([document.fonts.ready.then(() => fitSlogan()), ...[...document.images, ...PRELOAD].map(i => i.decode().catch(() => {}))]);
+
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
