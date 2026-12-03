@@ -13,6 +13,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt
 
 SR = 48000
+SFX_GAIN = 0.6  # volumen general de los efectos (~ -4,4 dB)
 rng = np.random.default_rng(7)
 
 
@@ -109,7 +110,7 @@ def main():
         i = int(e['t'] * SR)
         if i < 0: s, i = s[-i:], 0
         track[i:i + len(s)] += s[:len(track) - i]
-    track = track[:int(dur * SR)]
+    track = track[:int(dur * SR)] * SFX_GAIN
     st = np.stack([track, track], 1)
     sfx_wav = video.replace('.mp4', '.sfx.wav')
     import wave

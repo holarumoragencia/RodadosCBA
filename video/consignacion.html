@@ -23,23 +23,23 @@
   #h1 { left: 90px; top: 200px; color: var(--white); }
   #h1 .a { font-weight: 300; font-size: 98px; letter-spacing: 2px; line-height: 1.05; }
   #h1 .b { font-weight: 800; font-size: 88px; letter-spacing: 1px; line-height: 1.12; color: var(--orange); }
-  #card1 { left: 130px; top: 930px; width: 820px; height: 760px; border-radius: 60px; border: 10px solid #fff;
+  #card1 { left: 130px; top: 780px; width: 820px; height: 760px; border-radius: 60px; border: 10px solid #fff;
     background: linear-gradient(165deg, #FFFFFF 0%, #E9E4DE 100%); box-shadow: 0 40px 80px rgba(0,0,0,.5); }
   #card1::after { content: ''; position: absolute; left: 50%; top: -10px; width: 160px; height: 10px; margin-left: -80px; border-radius: 0 0 8px 8px; background: var(--orange); }
-  #personClip { left: 130px; top: 930px; width: 820px; height: 760px; clip-path: inset(-600px 10px 10px 10px round 0 0 50px 50px); }
+  #personClip { left: 130px; top: 780px; width: 820px; height: 760px; clip-path: inset(-600px 10px 10px 10px round 0 0 50px 50px); }
   #person { position: absolute; left: -40px; bottom: 0; width: 900px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); }
   .chip { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 28px; padding: 16px 32px 16px 16px; box-shadow: 0 22px 50px rgba(0,0,0,.4); }
-  .chip .th { width: 104px; height: 104px; border-radius: 20px; background: #EFE9E2 url(../assets/consignacion/chrysler-neon.webp) 50% 60%/150% auto no-repeat; flex: none; }
+  .chip .th { width: 104px; height: 104px; border-radius: 20px; background: #EFE9E2 url(../assets/consignacion/toyota-hilux-dx-2019.jpg) 42% 58%/135% auto no-repeat; flex: none; }
   .chip .t1 { font-weight: 800; font-size: 30px; color: var(--black); letter-spacing: 1px; }
   .chip .t2 { font-weight: 700; font-size: 24px; color: var(--orange); letter-spacing: 1.5px; margin-top: 4px; }
-  #chip1 { left: 60px; top: 1060px; }
+  #chip1 { left: 60px; top: 1030px; }
   .notif { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 30px; padding: 22px 34px 22px 22px; box-shadow: 0 22px 50px rgba(0,0,0,.42); }
   .notif .ic { width: 80px; height: 80px; border-radius: 22px; background: var(--black); display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; }
   .notif .ic img { width: 70px; }
   .notif .t1 { font-weight: 800; font-size: 28px; color: var(--black); letter-spacing: .5px; }
   .notif .t1 span { font-weight: 500; color: #8a8a88; font-size: 24px; margin-left: 8px; }
   .notif .t2 { font-weight: 500; font-size: 29px; color: #3a3b39; margin-top: 4px; white-space: nowrap; }
-  #notif1 { right: 50px; top: 1600px; }
+  #notif1 { right: 50px; top: 1450px; }
 
   /* ---------- Escena 2: nos encargamos de todo ---------- */
   #s2 { background: radial-gradient(circle at 80% 10%, #FFFFFF 0%, #F5F3F0 70%); }
@@ -120,6 +120,19 @@
   .key.wide { width: 470px; } .key.mid { width: 110px; background: #BDB9B2; }
   .key.on { background: #BDB9B2; }
 
+  /* ---------- Escena 5: financiación y usado ---------- */
+  #s5 { background: radial-gradient(circle at 20% 10%, #33342f 0%, var(--black) 55%); }
+  #s5 .ad { left: 90px; top: 330px; color: var(--white); font-weight: 300; font-size: 64px; letter-spacing: 4px; }
+  #zero { left: 70px; top: 410px; font-weight: 800; font-size: 400px; line-height: 1; color: var(--orange); letter-spacing: -6px; transform-origin: 10% 60%; }
+  #s5 .in { left: 90px; top: 810px; color: var(--white); font-weight: 800; font-size: 130px; letter-spacing: 2px; line-height: 1; }
+  #s5 .tf { left: 90px; top: 960px; color: #BDBAB4; font-weight: 600; font-size: 50px; letter-spacing: 2px; }
+  #usado { left: 90px; top: 1310px; width: 900px; height: 220px; border-radius: 34px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+  #usado::before { content: ''; position: absolute; left: 30px; top: 55px; bottom: 55px; width: 9px; border-radius: 5px; background: var(--orange); }
+  #usadoTx { position: absolute; left: 70px; top: 0; height: 220px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+  #usadoTx .k { font-weight: 800; font-size: 54px; letter-spacing: 1.5px; color: var(--black); line-height: 1; }
+  #usadoTx .s { font-weight: 500; font-size: 34px; color: #77756F; margin-top: 12px; }
+  #usadoCar { left: 560px; top: 1060px; width: 460px; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45)); }
+
   /* ---------- Escena 4: cierre ---------- */
   #s4 { background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #EEEBE6 70%); }
   #logoBig { left: 240px; top: 760px; width: 600px; }
@@ -139,6 +152,7 @@
   <filter id="mb2" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
   <filter id="mb3" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
   <filter id="mb4" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+  <filter id="mb5" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
 </svg>
 <div id="stage">
 
@@ -150,7 +164,7 @@
     </div>
     <div id="card1" class="abs"></div>
     <div id="personClip" class="abs"><img id="person" src="../assets/consignacion/cliente-recortado.png"></div>
-    <div id="chip1" class="abs chip"><div class="th"></div><div><div class="t1">CHRYSLER NEON</div><div class="t2">EN CONSIGNACIÓN</div></div></div>
+    <div id="chip1" class="abs chip"><div class="th"></div><div><div class="t1">TOYOTA HILUX DX 2019</div><div class="t2">EN CONSIGNACIÓN</div></div></div>
     <div id="notif1" class="abs notif">
       <div class="ic"><img src="../assets/brand/logo-rodados-blanco.png"></div>
       <div><div class="t1">Rodados Córdoba<span>· ahora</span></div><div class="t2">¡Tu auto ya tiene interesados!</div></div>
@@ -193,6 +207,16 @@
     </div></div>
   </div>
 
+  <!-- Escena 5: financiación y usado -->
+  <div id="s5" class="scene">
+    <div class="abs ad"><span class="m"><span class="w">Y</span></span> <span class="m"><span class="w">ADEMÁS</span></span></div>
+    <div id="zero" class="abs">0%</div>
+    <div class="abs in"><span class="m"><span class="w">INTERÉS</span></span></div>
+    <div class="abs tf"><span class="m"><span class="w">FINANCIACIÓN</span></span> <span class="m"><span class="w">A</span></span> <span class="m"><span class="w">TASA</span></span> <span class="m"><span class="w">FIJA</span></span></div>
+    <div id="usado" class="abs"><div id="usadoTx"><div class="k">ACEPTAMOS TU USADO</div><div class="s">como forma de pago</div></div></div>
+    <img id="usadoCar" class="abs" src="../assets/consignacion/toyota-corolla.webp">
+  </div>
+
   <!-- Escena 4: cierre -->
   <div id="s4" class="scene">
     <img id="logoBig" class="abs" src="../assets/brand/logo-rodados-negro.png">
@@ -204,7 +228,7 @@
 </div>
 
 <script>
-const T = { s2: 4.4, s3: 9.6, s4: 20.0, whip: 0.5 };
+const T = { s2: 4.4, s3: 9.6, s5: 20.0, s4: 24.0, whip: 0.5 };
 const DURATION = T.s4 + 3.0;
 
 // --- utilidades ---
@@ -341,8 +365,8 @@ function render(time) {
   });
 
   // ================= Escena 3 =================
-  const r3 = t - T.s3, s3in = whipState(T.s3, 1), s3out = whipState(T.s4, -1);
-  css($('s3'), { display: t >= T.s3 && t < T.s4 + T.whip ? 'block' : 'none' });
+  const r3 = t - T.s3, s3in = whipState(T.s3, 1), s3out = whipState(T.s5, -1);
+  css($('s3'), { display: t >= T.s3 && t < T.s5 + T.whip ? 'block' : 'none' });
   whip($('s3'), 'mb3', s3in.x + s3out.x, Math.max(s3in.blur, s3out.blur));
   words('#h3 .a', T.s3 + 0.3, 0.1, 0.5);
   words('#h3 .b', T.s3 + 0.6, 0.12);
@@ -383,6 +407,22 @@ function render(time) {
   css($('send'), { transform: `scale(${sendHit ? 0.88 : 1})` });
 
   // ================= Escena 4 =================
+  // ================= Escena 5: financiación y usado =================
+  const s5in = whipState(T.s5, 1), s5out = whipState(T.s4, -1);
+  css($('s5'), { display: t >= T.s5 && t < T.s4 + T.whip ? 'block' : 'none' });
+  whip($('s5'), 'mb5', s5in.x + s5out.x, Math.max(s5in.blur, s5out.blur));
+  words('#s5 .ad', T.s5 + 0.25, 0.1);
+  const z = popT(T.s5 + 0.45, 0.55, 0.3);
+  css($('zero'), { opacity: z.o, transform: `scale(${z.s})` });
+  words('#s5 .in', T.s5 + 0.7, 0.1, 0.5);
+  words('#s5 .tf', T.s5 + 0.95, 0.08);
+  const ub = eOut5(prog(t, T.s5 + 1.6, T.s5 + 2.15));
+  css($('usado'), { width: `${lerp(120, 900, ub)}px`, opacity: prog(t, T.s5 + 1.6, T.s5 + 1.7) });
+  const ut = eOut5(prog(t, T.s5 + 1.85, T.s5 + 2.3));
+  css($('usadoTx'), { opacity: ut, transform: `translateX(${lerp(-50, 0, ut)}px)` });
+  const uc = eOut5(prog(t, T.s5 + 1.5, T.s5 + 2.1));
+  css($('usadoCar'), { opacity: prog(t, T.s5 + 1.5, T.s5 + 1.6), transform: `translate(${lerp(700, 0, uc)}px, ${float(0.7, 4)}px)` });
+
   const s4in = whipState(T.s4, 1);
   css($('s4'), { display: t >= T.s4 ? 'block' : 'none' });
   whip($('s4'), 'mb4', s4in.x, s4in.blur);
@@ -412,7 +452,8 @@ function measure() {
 
 // ---------- Sonidos (se exportan para mezclar el audio) ----------
 const SFX = [];
-[T.s2, T.s3, T.s4].forEach(at => SFX.push({ t: at - 0.08, type: 'whoosh' }));
+[T.s2, T.s3, T.s5, T.s4].forEach(at => SFX.push({ t: at - 0.08, type: 'whoosh' }));
+SFX.push({ t: T.s5 + 0.45, type: 'pop', v: 0.9 }, { t: T.s5 + 1.5, type: 'swish' });
 SFX.push({ t: 0.62, type: 'pop', v: 0.8 }, { t: 1.55, type: 'pop', v: 0.6 }, { t: 2.15, type: 'notif' });
 SERVICES.forEach((s, i) => SFX.push({ t: T.s2 + 0.95 + i * 0.85, type: 'pop', v: 0.55 + i * 0.05 }));
 SFX.push({ t: T.s3 + 1.5, type: 'swish' });
@@ -427,7 +468,7 @@ SFX.push({ t: T.s4 + 0.45, type: 'hit' });
 window.SFX = SFX;
 window.DURATION = DURATION;
 window.render = render;
-const PRELOAD = ['fondo-interior-oscuro.webp', 'chrysler-neon.webp'].map(f => { const i = new Image(); i.src = '../assets/consignacion/' + f; return i; });
+const PRELOAD = ['fondo-interior-oscuro.webp', 'toyota-hilux-dx-2019.jpg'].map(f => { const i = new Image(); i.src = '../assets/consignacion/' + f; return i; });
 window.ready = Promise.all([...document.images, ...PRELOAD].map(i => i.decode().catch(() => {}))).then(() => document.fonts.ready).then(measure);
 
 if (!navigator.webdriver) {
